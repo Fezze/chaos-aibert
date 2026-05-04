@@ -1,0 +1,18 @@
+stages:
+  - review
+
+chaos_aibert:
+  image: ghcr.io/fezze/chaos-aibert:latest
+  stage: review
+  variables:
+    CHAOS_AIBERT_PLATFORM: gitlab
+    CHAOS_AIBERT_MODES: code,tests,docs,reliability
+    CHAOS_AIBERT_SELECTION: risk-weighted
+    CHAOS_AIBERT_AUTONOMY_LEVEL: "0"
+    CHAOS_AIBERT_OUTPUTS: markdown,json
+  script:
+    - chaos-aibert run
+  artifacts:
+    when: always
+    paths:
+      - chaos-aibert-output/
